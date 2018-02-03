@@ -1,1 +1,1 @@
-1
+1. 在for循环中的if...else if...else if... else, 一旦i满足else if中一种情况， i就跳出if...else大box了
