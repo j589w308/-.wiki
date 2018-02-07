@@ -1,0 +1,36 @@
+#Problem
+Given an array of integers, find out whether there are two distinct indices i and j in the array such that the absolute difference between nums[i] and nums[j] is at most t and the absolute difference between i and j is at most k.
+
+##思路
+1. 运用“滑动窗口”--> set中之包含j和i差的绝对值<= k的元素
+为控制窗口大小为k： if（i> k) set.erase(nums[i-k-1]);
+2. 如题： |nums[i] - nums[j]| <= t
+3. 那么x = nums[j] >= nums[i]-t  可以运用set内置函数lower_bound去找x在set中索引位置
+4. 如果找到， 且|nums[j]- nums[i]|<= t 返回true
+5： 否则， 向set中insert nums[i];
+
+###代码： 因为set中insert， lower_bound， erase is O(lgk), 整体time ： O(nlgk)
+
+`
+
+bool containsNearbyAlmostDuplicate(vector<int>& nums, int k, int t) {
+        //unordered_map<int, int> mapIndex;
+        set<long long> knums;
+        
+        int i = 0;
+        for(; i< nums.size(); i++)
+        {
+            if(i > k ) knums.erase(nums[i-k -1]);
+            //|nums[i] - nums[j]| <= t-----> -t<= nums[i]-nums[j]<= t
+            //x= nums[j] >= nums[i] - t
+            auto xpos = knums.lower_bound((long long)nums[i] - t);
+            //|nums[i] - nums[j]| <= t
+            if(xpos != knums.end() && abs(*xpos- nums[i]) <= t) return true;
+            knums.insert(nums[i]);
+        }
+        
+        return false;
+    }
+
+
+`
